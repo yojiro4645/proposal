@@ -1,0 +1,1087 @@
+/* =========================================================
+   OHANA GROUP トップページ
+   - PCのスタイルを基本に書き、画面幅 860px 以下はスマホ用に上書きする
+     （スマホ用の指定はファイル末尾の @media ブロックにまとめています）
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. 色・フォント・余白の共通設定
+   --------------------------------------------------------- */
+:root {
+  --color-bg: #F3EFE4;           /* ページ背景（クリーム） */
+  --color-main: #1F7A8C;         /* メインカラー（ティール） */
+  --color-main-dark: #155A68;
+  --color-accent: #E8A43A;       /* 「犬」のオレンジ */
+  --color-red: #C2493A;          /* 吹き出し・スタンプの文字 */
+  --color-red-line: #E06A5A;     /* 吹き出し・スタンプの線 */
+  --color-yellow: #F6EE63;       /* ボタン・マーカー */
+  --color-text: #2B3E42;
+  --color-text-sub: #5B6E70;
+  --color-white: #FFFFFF;
+  --color-band: #E4EEEA;         /* 見出し帯の背景 */
+  --color-divider: #C9D8D8;      /* メニューの点線 */
+
+  --font-base: 'Zen Maru Gothic', sans-serif;
+  --font-en: 'Quicksand', sans-serif;
+  --font-hand: 'Caveat', cursive;
+
+  --side-padding: clamp(24px, 6vw, 96px);
+  --card-radius: 24px 24px 24px 4px;
+}
+
+
+/* ---------------------------------------------------------
+   2. ベース
+   --------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+}
+
+a {
+  color: var(--color-main);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-main-dark);
+}
+
+p {
+  margin: 0;
+}
+
+/* アイコン定義用のSVG（画面には出さない） */
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* ユーティリティ */
+.accent { color: var(--color-accent); }
+.nowrap { white-space: nowrap; }
+.nobreak-block { display: inline-block; }
+.sp-only { display: none; }
+
+/* ※印の右上の小さい数字 */
+.note-num {
+  margin-left: 1px;
+  font-size: 0.6em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+
+/* ---------------------------------------------------------
+   3. ページ全体・左右の波模様
+   --------------------------------------------------------- */
+.page {
+  position: relative;
+  overflow: clip;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  font-weight: 500;
+}
+
+.wave {
+  position: absolute;
+  top: 0;
+  width: 60px;
+  height: 100%;
+}
+
+.wave--left { left: 0; }
+
+.wave--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+
+/* ---------------------------------------------------------
+   4. ヘッダー（PCはロゴのみ、スマホはロゴ＋メニュー）
+   --------------------------------------------------------- */
+.site-header {
+  position: absolute;
+  top: 32px;
+  left: 96px;
+}
+
+.site-header__logo {
+  display: block;
+  line-height: 0;
+}
+
+.site-header__logo img {
+  width: 150px;
+  height: auto;
+}
+
+/* スマホ用メニューボタンとメニュー（PCでは非表示） */
+.menu-button,
+.drawer {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------
+   5. トップ（ヒーロー）
+   --------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 860px;
+  padding: 64px var(--side-padding) 48px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  text-align: center;
+}
+
+/* PCでは囲みを無視して、中身をヒーローの直下として並べる */
+.hero__stage,
+.hero__copy {
+  display: contents;
+}
+
+/* 丸い写真 */
+.hero__photo {
+  position: absolute;
+  border: 6px solid var(--color-white);
+  border-radius: 50%;
+  box-sizing: border-box;
+  object-fit: cover;
+}
+
+.hero__photo--dog      { top: 60px;  left: 22%;  width: 150px; height: 150px; object-position: 50% 45%; }
+.hero__photo--surfers  { top: 300px; left: 7%;   width: 220px; height: 220px; object-position: 75% 60%; }
+.hero__photo--waves    { top: 36px;  right: 14%; width: 230px; height: 230px; object-position: 50% 70%; }
+.hero__photo--yakitori { top: 470px; right: 18%; width: 170px; height: 170px; }
+.hero__photo--torami   { top: 600px; left: 20%;  width: 130px; height: 130px; object-position: 25% 75%; }
+
+/* 吹き出し */
+.hero__bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.hero__bubble p {
+  font-weight: 700;
+  text-align: center;
+}
+
+.hero__bubble--breeze {
+  top: 190px;
+  left: 6%;
+  width: 170px;
+  height: 90px;
+  border: 2px solid var(--color-red-line);
+  background: var(--color-bg);
+  transform: rotate(-10deg);
+}
+
+.hero__bubble--breeze p {
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-red);
+}
+
+.hero__bubble--dogs {
+  top: 300px;
+  right: 8%;
+  width: 140px;
+  height: 140px;
+  border: 2px dashed var(--color-main);
+}
+
+.hero__bubble--dogs p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-main);
+}
+
+.hero__tagline {
+  position: absolute;
+  top: 140px;
+  right: 6%;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-align: left;
+  color: var(--color-main);
+}
+
+/* キャッチコピー・グループ名・リード文 */
+.hero__title {
+  position: relative;
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(34px, 7vw, 96px);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--color-main);
+}
+
+.hero__name {
+  position: relative;
+  padding: 12px 48px;
+  border-radius: 6px;
+  background: var(--color-white);
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: clamp(20px, 2.6vw, 32px);
+  letter-spacing: 0.3em;
+  color: var(--color-text);
+}
+
+.hero__lead {
+  position: relative;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--color-text-sub);
+}
+
+
+/* ---------------------------------------------------------
+   6. メインメニュー（ABOUT / BUSINESS / COMPANY）
+   --------------------------------------------------------- */
+.main-nav {
+  position: relative;
+  margin-top: 32px;
+  width: 100%;
+  max-width: 980px;
+  padding: 10px 24px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border-radius: 999px;
+  background: var(--color-white);
+}
+
+.main-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+  color: var(--color-text);
+}
+
+.main-nav a + a {
+  border-left: 1px dashed var(--color-divider);
+}
+
+.main-nav__en {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--color-main);
+}
+
+.main-nav__ja {
+  font-size: 12px;
+}
+
+
+/* ---------------------------------------------------------
+   7. 見出しの帯（ストライプ）
+   --------------------------------------------------------- */
+.band {
+  padding: 28px var(--side-padding);
+  background-color: var(--color-band);
+  background-image: repeating-linear-gradient(135deg,
+    rgba(255, 255, 255, 0.6) 0px, rgba(255, 255, 255, 0.6) 6px,
+    transparent 6px, transparent 14px);
+  text-align: center;
+}
+
+.band__en {
+  margin: 0 0 6px;
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: var(--color-text-sub);
+}
+
+.band__title {
+  margin: 0;
+  font-weight: 900;
+  color: var(--color-main);
+}
+
+.band__title--about    { font-size: clamp(22px, 3vw, 36px);   letter-spacing: 0.12em; }
+.band__title--business { font-size: clamp(24px, 3vw, 38px);   letter-spacing: 0.16em; }
+.band__title--company  { font-size: clamp(22px, 2.6vw, 32px); letter-spacing: 0.16em; }
+
+
+/* ---------------------------------------------------------
+   8. ABOUT
+   --------------------------------------------------------- */
+.about {
+  position: relative;
+  padding: 40px 0 120px;
+}
+
+.about__inner {
+  max-width: 1100px;
+  margin: 64px auto 0;
+  padding: 0 var(--side-padding);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px;
+}
+
+.about__photo {
+  position: relative;
+  flex: 1 1 380px;
+  padding: 14px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: var(--color-white);
+}
+
+.about__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* 「Ohana means family」のスタンプ */
+.about__stamp {
+  position: absolute;
+  top: -34px;
+  left: -26px;
+  width: 104px;
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-red-line);
+  border-radius: 50%;
+  background: var(--color-bg);
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 1;
+  text-align: center;
+  color: var(--color-red);
+  transform: rotate(-12deg);
+}
+
+.about__text {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 15px;
+  line-height: 2.1;
+}
+
+/* 黄色いマーカー */
+.about__text mark {
+  background: linear-gradient(transparent 55%, var(--color-yellow) 55%);
+  color: inherit;
+  font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------
+   9. 事業紹介
+   --------------------------------------------------------- */
+.business {
+  position: relative;
+  padding: 0 0 120px;
+}
+
+.biz-grid {
+  max-width: 1240px;
+  margin: 64px auto 0;
+  padding: 0 var(--side-padding);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 32px;
+}
+
+.biz-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--card-radius);
+  background: var(--color-white);
+}
+
+/* 各サイトのスクショ（余白の色は事業ごとに設定） */
+.biz-card__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--color-white);
+}
+
+.biz-card--yakitori  .biz-card__img { background: #F9F5F1; }
+.biz-card--dog       .biz-card__img { background: #FAF5F0; }
+.biz-card--torami    .biz-card__img { background: #E9F1F7; }
+.biz-card--neverland .biz-card__img { background: #F8F5F0; }
+.biz-card--surf      .biz-card__img { background: #7A9070; }
+.biz-card--isumibase .biz-card__img { background: #F0F0F0; }
+
+.biz-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 22px 26px;
+}
+
+.biz-card__label {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--color-main);
+}
+
+.biz-card__name {
+  margin: 0;
+  font-weight: 900;
+  font-size: 21px;
+  letter-spacing: 0.06em;
+}
+
+.biz-card__desc {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-text-sub);
+}
+
+/* 「サイトを見る」「Instagram」などのボタン（左右2つ並び） */
+.biz-card__actions {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.btn {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: var(--color-yellow);
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.btn:hover {
+  color: var(--color-text);
+}
+
+/* ※の注記 */
+.biz-notes {
+  max-width: 1240px;
+  margin: 24px auto 0;
+  padding: 0 var(--side-padding);
+  font-size: 13px;
+  line-height: 2;
+  text-align: left;
+  color: var(--color-text-sub);
+}
+
+
+/* ---------------------------------------------------------
+   10. 運営会社
+   --------------------------------------------------------- */
+.company {
+  position: relative;
+  padding: 0 0 120px;
+}
+
+.company-grid {
+  max-width: 1100px;
+  margin: 56px auto 0;
+  padding: 0 var(--side-padding);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.company-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px;
+  box-sizing: border-box;
+  border-radius: var(--card-radius);
+  background: var(--color-white);
+}
+
+.company-card__name {
+  margin: 0;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+
+.company-card__info {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px 14px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.company-card__info div {
+  display: contents;
+}
+
+.company-card__info dt {
+  color: var(--color-text-sub);
+}
+
+.company-card__info dd {
+  margin: 0;
+}
+
+.company-card__link {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+
+/* ---------------------------------------------------------
+   11. フッター
+   --------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  padding: 64px var(--side-padding) 40px;
+  box-sizing: border-box;
+  background-color: var(--color-band);
+  background-image: repeating-linear-gradient(135deg,
+    rgba(255, 255, 255, 0.55) 0px, rgba(255, 255, 255, 0.55) 6px,
+    transparent 6px, transparent 14px);
+}
+
+.site-footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer__logo {
+  width: 150px;
+  height: auto;
+  margin-bottom: 4px;
+}
+
+.site-footer__catch {
+  font-weight: 900;
+  font-size: 34px;
+  letter-spacing: 0.08em;
+  color: var(--color-main);
+}
+
+.site-footer__name {
+  font-family: var(--font-en);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  color: var(--color-text);
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.site-footer__nav a {
+  color: var(--color-text);
+}
+
+.site-footer__copy {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+
+/* ---------------------------------------------------------
+   12. 画面右下に追従するお問い合わせボタン
+   --------------------------------------------------------- */
+.mail-fab {
+  position: fixed;
+  right: 64px;
+  bottom: 40px;
+  z-index: 50;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+  background: var(--color-main);
+  color: var(--color-white);
+  box-shadow: 0 6px 18px rgba(31, 122, 140, 0.35);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.mail-fab:hover {
+  transform: translateY(-2px);
+  background: #18697A;
+  color: var(--color-white);
+}
+
+.mail-fab .icon {
+  width: 30px;
+  height: 30px;
+}
+
+
+/* =========================================================
+   スマホ（画面幅 860px 以下）
+   ========================================================= */
+@media (max-width: 860px) {
+
+  .sp-only { display: inline; }
+  .pc-only { display: none !important; }
+
+  /* 固定ヘッダーの下に見出しが隠れないようにする */
+  section[id] {
+    scroll-margin-top: 76px;
+  }
+
+  .wave {
+    width: 16px;
+  }
+
+  /* --- ヘッダー：上部に固定、ロゴ＋メニューボタン --- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    left: auto;
+    z-index: 20;
+    margin: 0 16px;
+    padding: 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(243, 239, 228, 0.94);
+  }
+
+  .site-header__logo img {
+    width: 84px;
+  }
+
+  .menu-button {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-white);
+    color: var(--color-main);
+    cursor: pointer;
+  }
+
+  .menu-button .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .drawer {
+    position: absolute;
+    top: 64px;
+    right: 10px;
+    min-width: 200px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    background: var(--color-white);
+    box-shadow: 0 8px 24px rgba(43, 62, 66, 0.15);
+  }
+
+  .drawer[hidden] {
+    display: none;
+  }
+
+  .drawer a {
+    padding: 12px 14px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .drawer a + a {
+    border-top: 1px dashed var(--color-divider);
+  }
+
+  .drawer span {
+    font-size: 11px;
+    color: var(--color-text-sub);
+  }
+
+  /* --- トップ：幅390pxの枠の中に写真と文字を配置 --- */
+  .hero {
+    min-height: 0;
+    padding: 0;
+    display: block;
+  }
+
+  .hero__stage {
+    position: relative;
+    display: block;
+    width: 390px;
+    max-width: 100%;
+    height: 560px;
+    margin: 0 auto;
+  }
+
+  .hero__photo {
+    border-width: 4px;
+  }
+
+  .hero__photo--dog      { top: 20px;  left: 24px;  width: 100px; height: 100px; }
+  .hero__photo--waves    { top: 4px;   right: 26px; width: 118px; height: 118px; }
+  .hero__photo--surfers  { top: 400px; left: 30px;  width: 118px; height: 118px; }
+  .hero__photo--yakitori { top: 420px; right: 34px; width: 100px; height: 100px; }
+  .hero__photo--torami,
+  .hero__tagline {
+    display: none;
+  }
+
+  .hero__bubble--breeze {
+    top: 40px;
+    left: calc(50% - 63px);
+    width: 120px;
+    height: 66px;
+    background: none;
+    transform: rotate(-8deg);
+  }
+
+  .hero__bubble--breeze p {
+    font-size: 11px;
+  }
+
+  .hero__bubble--dogs {
+    top: 440px;
+    right: auto;
+    left: calc(50% - 35px);
+    width: 82px;
+    height: 82px;
+  }
+
+  .hero__bubble--dogs p {
+    font-size: 10px;
+  }
+
+  .hero__copy {
+    position: absolute;
+    top: 160px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero__title {
+    font-size: 34px;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+  }
+
+  .hero__name {
+    padding: 8px 28px;
+    font-size: 20px;
+    letter-spacing: 0.26em;
+  }
+
+  .hero__lead {
+    padding: 0 36px;
+    font-size: 13px;
+  }
+
+  /* --- メインメニュー：3つ横並びのカード --- */
+  .main-nav {
+    margin: 0 26px;
+    width: auto;
+    max-width: none;
+    padding: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 20px;
+  }
+
+  .main-nav a {
+    gap: 0;
+    padding: 10px 4px;
+  }
+
+  .main-nav__en {
+    font-size: 15px;
+    letter-spacing: 0.1em;
+  }
+
+  .main-nav__ja {
+    font-size: 11px;
+  }
+
+  /* --- 見出しの帯 --- */
+  .band {
+    padding: 18px 26px;
+  }
+
+  .band__en {
+    margin-bottom: 4px;
+    font-size: 12px;
+    letter-spacing: 0.26em;
+  }
+
+  .band__title--about    { font-size: 18px; line-height: 1.6; letter-spacing: 0.08em; }
+  .band__title--business { font-size: 22px; letter-spacing: 0.12em; }
+  .band__title--company  { font-size: 20px; letter-spacing: 0.12em; }
+
+  /* --- ABOUT：写真と文章を縦に並べる --- */
+  .about {
+    padding: 56px 0 64px;
+  }
+
+  .about__inner {
+    margin: 0;
+    padding: 44px 26px 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .about__photo {
+    flex: none;
+    padding: 10px;
+  }
+
+  .about__stamp {
+    top: -24px;
+    left: -12px;
+    width: 78px;
+    height: 78px;
+    font-size: 15px;
+  }
+
+  .about__text {
+    flex: none;
+    gap: 14px;
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  /* --- 事業紹介：カードを縦1列、カード内は「スクショ＋名前」の横並び --- */
+  .business {
+    padding: 0 0 64px;
+  }
+
+  .biz-grid {
+    margin: 0;
+    padding: 36px 26px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .biz-card {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 14px;
+    border-radius: 18px 18px 18px 4px;
+  }
+
+  .biz-card__img {
+    width: 112px;
+    height: 70px;
+    aspect-ratio: auto;
+    border-radius: 8px;
+  }
+
+  .biz-card__body {
+    display: contents;
+  }
+
+  .biz-card__label {
+    display: none;
+  }
+
+  .biz-card__name {
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .biz-card__name .nowrap {
+    white-space: normal;
+  }
+
+  .biz-card__desc,
+  .biz-card__actions {
+    grid-column: 1 / -1;
+  }
+
+  .biz-card__desc {
+    font-size: 13px;
+  }
+
+  .biz-card__actions {
+    margin-top: 0;
+    gap: 8px;
+  }
+
+  .biz-notes {
+    margin: 18px 0 0;
+    padding: 0 26px;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  /* --- 運営会社 --- */
+  .company {
+    padding: 0 0 64px;
+  }
+
+  .company-grid {
+    margin: 0;
+    padding: 32px 26px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .company-card {
+    gap: 10px;
+    padding: 22px;
+    border-radius: 18px 18px 18px 4px;
+  }
+
+  .company-card__name {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  /* スマホでは「法人番号 8040…」のように項目名と内容を1行に続けて表示 */
+  .company-card__info {
+    display: block;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .company-card__info div {
+    display: block;
+  }
+
+  .company-card__info dt,
+  .company-card__info dd {
+    display: inline;
+  }
+
+  .company-card__info dt {
+    margin-right: 3px;
+    color: inherit;
+  }
+
+  .company-card__link {
+    font-size: 13px;
+  }
+
+  /* --- フッター --- */
+  .site-footer {
+    padding: 44px 26px 28px;
+  }
+
+  .site-footer__brand {
+    gap: 8px;
+  }
+
+  .site-footer__logo {
+    width: 120px;
+  }
+
+  .site-footer__catch {
+    font-size: 26px;
+    letter-spacing: 0.06em;
+  }
+
+  .site-footer__name {
+    font-size: 13px;
+    letter-spacing: 0.26em;
+  }
+
+  .site-footer__nav {
+    display: none;
+  }
+
+  .site-footer__copy {
+    margin: 28px 0 0;
+    font-size: 11px;
+  }
+
+  /* --- お問い合わせボタン --- */
+  .mail-fab {
+    right: 18px;
+    bottom: 18px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .mail-fab .icon {
+    width: 26px;
+    height: 26px;
+  }
+}
