@@ -53,3 +53,20 @@
   });
   addEventListener('pageshow', function(e){ if(e.persisted) document.body.classList.remove('leaving'); });
 })();
+
+// area map: link list chips and map polygons
+(function(){
+  var chips = document.querySelectorAll('.arealist li[data-name]');
+  if(!chips.length) return;
+  function set(name, on){
+    document.querySelectorAll('.areamap .m[data-name="'+name+'"], .arealist li[data-name="'+name+'"]').forEach(function(el){ el.classList.toggle('hl', on); });
+  }
+  chips.forEach(function(c){
+    c.addEventListener('mouseenter', function(){ set(c.dataset.name, true); });
+    c.addEventListener('mouseleave', function(){ set(c.dataset.name, false); });
+  });
+  document.querySelectorAll('.areamap .m.area, .areamap .m.home').forEach(function(p){
+    p.addEventListener('mouseenter', function(){ set(p.dataset.name, true); });
+    p.addEventListener('mouseleave', function(){ set(p.dataset.name, false); });
+  });
+})();

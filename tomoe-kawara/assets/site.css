@@ -261,3 +261,36 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding-t
 @media(max-width:980px){.totop{bottom:76px}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.veil{display:none}.rv,.stagger>*,.hero h1 .ln span,.phero h1 span,.hero .lead,.hero .badges,.hero .cta,.phero .en,.crumb{opacity:1!important;transform:none!important}.mask::after{display:none}.mask img{transform:none}.kawara path{stroke-dashoffset:0}}
+
+/* service area map */
+.area{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+@media(max-width:900px){.area{grid-template-columns:1fr;gap:40px}}
+.areawrap{position:relative}
+.areamap{width:100%;height:auto;display:block;background:#2b2d30;border-radius:2px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.areamap .tiles{filter:grayscale(1) brightness(.62) contrast(1.25)}
+.areamap .tint{fill:rgba(23,24,26,.18);pointer-events:none}
+.areamap .m{stroke-linejoin:round;transition:fill .35s,opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s;opacity:0;cursor:default}
+.areawrap.in .m{opacity:1;transition-delay:calc(var(--i)*90ms),calc(var(--i)*90ms),0s}
+.areamap .m.other{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.45);stroke-width:1;stroke-dasharray:3 3}
+.areamap .m.area{fill:rgba(184,65,47,.34);stroke:rgba(255,255,255,.9);stroke-width:1.2}
+.areamap .m.home{fill:rgba(184,65,47,.82);stroke:#fff;stroke-width:2}
+.areamap .m.area:hover,.areamap .m.area.hl{fill:rgba(212,100,79,.72)}
+.areamap .m.home.hl,.areamap .m.home:hover{fill:#d4644f}
+.areamap .labels{pointer-events:none;opacity:0;transition:opacity 1s 1.4s}
+.areawrap.in .labels{opacity:1}
+.areamap .lb{font-family:var(--hf);font-weight:700;font-size:15px;letter-spacing:.08em;fill:#fff;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:rgba(0,0,0,.65);stroke-width:3.5px}
+.areamap .lb.other{font-size:11px;font-weight:500;fill:rgba(255,255,255,.75)}
+.areamap .lb.home{font-size:20px}
+.areamap .sub{font-size:10px;letter-spacing:.3em;fill:#fff;text-anchor:middle;font-family:var(--bf);paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:3px}
+.areamap .pin circle{fill:var(--shu);stroke:#fff;stroke-width:2}
+.areamap .pin .pulse{fill:rgba(212,100,79,.35);stroke:none;transform-origin:center;transform-box:fill-box;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.credit{font-size:10.5px;color:rgba(255,255,255,.45);margin-top:10px;letter-spacing:.04em}
+.arealist .al-h{font-size:12px;letter-spacing:.24em;color:var(--gin2);margin-bottom:12px}
+.arealist ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.arealist li{font-family:var(--hf);font-size:16px;letter-spacing:.1em;border:1px solid rgba(255,255,255,.3);padding:8px 16px;cursor:default;transition:background .3s,border-color .3s}
+.arealist li small{font-family:var(--bf);font-size:10px;margin-left:8px;color:var(--shu2);letter-spacing:.1em}
+.arealist li.home{border-color:var(--shu);background:rgba(184,65,47,.25)}
+.arealist li:hover,.arealist li.hl{background:var(--shu);border-color:var(--shu)}
+.arealist li.home small{color:#fff}
+.al-note{color:rgba(255,255,255,.75);font-size:14.5px}
