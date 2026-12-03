@@ -212,9 +212,33 @@ body.en .logo{letter-spacing:.08em}
 .journey.done .j-layer.j-last{opacity:1!important}
 .journey.done .j-cap,.journey.done .j-skip,.journey.done .j-hint,.journey.done .j-progress{display:none}
 .journey.done .j-hero{opacity:1!important;pointer-events:auto;transition:opacity .8s ease}
+
+/* ===== extra motion ===== */
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--amber);z-index:80;width:0}
+.photo::after{content:"";position:absolute;inset:0;background:var(--amber);transform-origin:right;transition:transform 1.1s cubic-bezier(.7,0,.2,1) .15s;z-index:3}
+.photo img{transform:scale(1.22);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.fade.in .photo::after,.photo.fade.in::after{transform:scaleX(0)}
+.fade.in .photo img,.photo.fade.in img{transform:scale(1)}
+.dish{transition:opacity .9s ease,transform .9s ease,border-color .4s}
+.dish .ph img{transform:scale(1.18);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.dish.in .ph img{transform:scale(1)}
+.dish.in:hover .ph img{transform:scale(1.06)}
+.dish:hover{border-color:var(--amber)}
+.menu-grid .dish:nth-child(2){transition-delay:.1s}.menu-grid .dish:nth-child(3){transition-delay:.2s}.menu-grid .dish:nth-child(5){transition-delay:.1s}.menu-grid .dish:nth-child(6){transition-delay:.2s}
+.point{transition:transform .5s,box-shadow .5s}.point:hover{transform:translateY(-5px);box-shadow:0 24px 40px -28px rgba(0,0,0,.45)}
+.points.fade .point{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.points.fade.in .point{opacity:1;transform:none}.points.fade.in .point:nth-child(2){transition-delay:.15s}.points.fade.in .point:nth-child(3){transition-delay:.3s}
+.steps li{opacity:0;transform:translateX(-20px);transition:opacity .8s,transform .8s}
+.steps.fade.in li{opacity:1;transform:none}.steps.fade.in li:nth-child(2){transition-delay:.15s}.steps.fade.in li:nth-child(3){transition-delay:.3s}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;transform:translateX(-101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover::before{transform:none}.btn.primary::before{background:#fff}.btn.ghost::before{background:var(--amber)}.btn.ghost:hover{color:var(--sumi)}
+.tel-big{transition:letter-spacing .5s,color .4s}.tel-big:hover{letter-spacing:.12em;color:#ffd08a}
+@media(prefers-reduced-motion:reduce){.photo::after{display:none}.photo img,.dish .ph img{transform:none}.points .point,.steps li{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <header>
   <nav class="nav">
@@ -471,6 +495,10 @@ document.querySelectorAll('.fade').forEach(el=>io.observe(el));
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   window.scrollTo({top:0,left:0,behavior:'instant'}); draw();
 })();
+
+// scroll progress bar
+(function(){var pr=document.querySelector('.progress');if(!pr)return;var tk=false;
+addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var h=document.documentElement.scrollHeight-innerHeight;pr.style.width=(h>0?scrollY/h*100:0)+'%';});},{passive:true});})();
 </script>
 </body>
 </html>
