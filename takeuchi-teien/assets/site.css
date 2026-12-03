@@ -90,7 +90,7 @@ body.open .drawer{opacity:1;visibility:visible}
 .pane p{position:absolute;left:0;bottom:0;background:var(--paper);padding:22px 28px;max-width:440px;font-size:15px}
 .pane b{font-family:var(--mn);font-size:34px;color:var(--moss);margin-right:14px;vertical-align:-6px}
 .note{font-size:13px;color:var(--mut);margin-top:20px}
-@media(max-width:700px){.seasons{grid-template-columns:1fr}.tabs{flex-direction:row;justify-content:space-between}.panes{aspect-ratio:4/5}}
+@media(max-width:700px){.seasons{grid-template-columns:1fr}.tabs{flex-direction:row;justify-content:space-between}.panes{aspect-ratio:4/5}.pane p{top:0;bottom:auto;padding:14px 18px;font-size:14px}}
 /* access */
 .acc{padding:130px 0}
 .ag{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
