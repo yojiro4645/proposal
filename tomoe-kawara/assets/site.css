@@ -294,3 +294,5 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding-t
 .arealist li:hover,.arealist li.hl{background:var(--shu);border-color:var(--shu)}
 .arealist li.home small{color:#fff}
 .al-note{color:rgba(255,255,255,.75);font-size:14.5px}
+.areamap{background:radial-gradient(ellipse at 45% 40%,#2e3134 0%,#1c1e20 75%)}
+.areamap .mapbg{fill:url(#none);fill:transparent}
