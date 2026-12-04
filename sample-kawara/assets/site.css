@@ -15,7 +15,7 @@ section{padding:120px 0;position:relative}
 
 /* page transition + progress */
 .veil{position:fixed;inset:0;z-index:999;background:var(--sumi);pointer-events:none;transform-origin:top;animation:veilOut 1s cubic-bezier(.7,0,.2,1) .15s forwards}
-.veil::after{content:"トモエ瓦";white-space:nowrap;letter-spacing:.16em;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--hf);font-size:clamp(36px,6vw,56px);color:var(--shu);opacity:.9;animation:mark 1s ease forwards}
+.veil::after{content:"○○瓦";white-space:nowrap;letter-spacing:.16em;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--hf);font-size:clamp(36px,6vw,56px);color:var(--shu);opacity:.9;animation:mark 1s ease forwards}
 @keyframes veilOut{to{transform:scaleY(0)}}
 @keyframes mark{0%{opacity:0;transform:translate(-50%,-40%)}40%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}
 body.leaving .veil{animation:veilIn .55s cubic-bezier(.7,0,.2,1) forwards;transform-origin:bottom}
