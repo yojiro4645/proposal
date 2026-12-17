@@ -12,7 +12,7 @@
 <style>
 :root{color-scheme:light;--red:#d7262e;--cream:#f6efe4;--ink:#231610;--bg:var(--red);--fg:#fff4e6;--acc:#ffd23f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 Inter,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -70,6 +70,7 @@ header.solid .cta{background:#d7262e;color:#fff}
 }
 
 /* sections */
+section,footer{overflow:hidden}
 section{padding:clamp(72px,12vw,150px) clamp(16px,4vw,48px)}
 .wrap{max-width:1240px;margin:0 auto}
 .intro{position:relative;overflow:hidden;text-align:center}
@@ -77,6 +78,8 @@ section{padding:clamp(72px,12vw,150px) clamp(16px,4vw,48px)}
 .intro h2 em{font-style:normal;color:var(--red)}
 .intro p{max-width:34em;margin:28px auto 0;font-size:17px}
 .float{position:absolute;width:clamp(70px,10vw,150px);pointer-events:none}
+.intro .wrap{position:relative;z-index:1}
+@media(max-width:720px){.intro{padding-block:130px 150px}.float{width:64px}.float:nth-child(3),.float:nth-child(4),.float:nth-child(6){display:none}.access .pzbig{width:80%}}
 .float img{filter:drop-shadow(0 14px 14px rgba(0,0,0,.2))}
 
 .menu{background:var(--ink);color:var(--cream)}
